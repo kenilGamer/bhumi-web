@@ -1,0 +1,181 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/brand/Logo";
+import { ArrowUpRightIcon } from "@/components/ui/Button";
+import { isActive, primaryNav, quoteHref } from "@/content/navigation";
+import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { useLenis } from "@/components/motion/SmoothScroll";
+import { MobileMenu } from "./MobileMenu";
+
+/**
+ * Concept 03 header.
+ *
+ * Over the homepage hero it is transparent with `mix-blend-mode: difference`,
+ * so the same white marks read dark on the ivory half and light on the
+ * charcoal half of the diagonal split. Once the hero has scrolled away (and on
+ * every other page) it becomes a solid ivory bar.
+ *
+ *  - lg+: logo · indexed nav · Rajkot · Get a Quote
+ *  - < 1440px: Insights/Contact move into the full-screen menu
+ */
+export function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [overHero, setOverHero] = useState(isHome);
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
+
+  // Reset on route change (state-from-props pattern, no effect needed).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOverHero(isHome);
+    if (open) setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isHome) return;
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const headerH = window.innerWidth >= 1024 ? 96 : 64;
+      setOverHero(hero.getBoundingClientRect().bottom > headerH);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [isHome]);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    buttonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const main = document.getElementById("main");
+    main?.setAttribute("inert", "");
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    lenis?.stop();
+    return () => {
+      main?.removeAttribute("inert");
+      document.documentElement.style.overflow = prev;
+      lenis?.start();
+    };
+  }, [open, lenis]);
+
+  const mode = open ? "menu" : overHero && isHome ? "blend" : "solid";
+
+  return (
+    <>
+      <header
+        data-mode={mode}
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+          mode === "blend" && "border-b border-transparent text-white mix-blend-difference",
+          mode === "solid" && "border-b border-line bg-ivory/95 text-ink backdrop-blur-md",
+          mode === "menu" && "border-b border-line-dark bg-deep text-on-dark",
+        )}
+      >
+        <div className="flex h-16 items-center justify-between gap-6 px-gutter lg:h-24 2xl:px-16">
+          <Link href="/" aria-label={`${site.name} — home`} className="rounded-card">
+            <Logo />
+          </Link>
+
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-8 xl:gap-12">
+              {primaryNav.map((item) => {
+                const active = isActive(pathname, item.href);
+                return (
+                  <li key={item.href} className={cn(item.wide && "hidden min-[1440px]:block")}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className="group relative block py-2 text-[0.8125rem] font-medium tracking-[0.08em] uppercase"
+                    >
+                      {item.label}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-current transition-transform duration-300 ease-arch",
+                          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact#studio"
+              className="hidden min-h-12 items-center gap-2 rounded-card border border-current px-5 text-[0.9375rem] font-medium xl:inline-flex"
+            >
+              <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M10 18s5.5-5.2 5.5-9.5a5.5 5.5 0 1 0-11 0C4.5 12.8 10 18 10 18Z" />
+                <circle cx="10" cy="8.5" r="2" />
+              </svg>
+              {site.location.city}
+            </Link>
+            <Link
+              href={quoteHref}
+              className={cn(
+                "group/btn hidden min-h-10 items-center gap-2.5 rounded-card px-4 text-sm font-medium transition-colors sm:inline-flex lg:min-h-12 lg:px-6 lg:text-[0.9375rem]",
+                mode === "blend" && "bg-white text-black",
+                mode === "solid" && "bg-primary text-ivory hover:bg-deep",
+                mode === "menu" && "bg-ivory text-ink",
+              )}
+            >
+              Get a Quote
+              <ArrowUpRightIcon />
+            </Link>
+            <button
+              ref={buttonRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+              className="text-label flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-control px-2 min-[1440px]:hidden"
+            >
+              <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
+              <span aria-hidden="true" className="relative block h-3 w-6">
+                <span
+                  className={cn(
+                    "absolute left-0 h-px w-6 bg-current transition-transform duration-300 ease-arch",
+                    open ? "top-1.5 rotate-45" : "top-0",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute left-0 h-px bg-current transition-all duration-300 ease-arch",
+                    open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4",
+                  )}
+                />
+              </span>
+              <span className="sr-only sm:hidden">{open ? "Close menu" : "Open menu"}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <MobileMenu open={open} onClose={close} pathname={pathname} />
+    </>
+  );
+}

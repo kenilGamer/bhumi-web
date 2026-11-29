@@ -1,0 +1,51 @@
+{
+  "$comment": "Hand-curated selection from Bhumi-old/frontend/public/web. 'n' is the number in 'img2 (n).jpg'. Provenance of every image is UNVERIFIED until the studio confirms it is their own work. 'watermark' records visible camera stamps, which are kept as-is (never erased). 'group' is a potential project grouping inferred from visual continuity, to be confirmed. 'focus' is the CSS object-position used when a layout crops the image.",
+  "items": [
+    { "n": 51, "id": "office-render-cabin-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a director's cabin with a curved grey desk, black leather chairs and a marble feature wall", "focus": "50% 50%" },
+    { "n": 59, "id": "office-render-conference-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of an office with an oval meeting desk, timber-slat ceiling and full-width roller blinds", "focus": "50% 55%" },
+    { "n": 60, "id": "office-render-workstation-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a single workstation beside a window with framed artwork and an orchid", "focus": "55% 50%" },
+    { "n": 61, "id": "office-render-openplan-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of an open-plan office seen through glass partitions, with a stone-clad feature wall", "focus": "50% 50%" },
+    { "n": 62, "id": "office-render-reception-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of an office lounge with a round timber table and a glazed meeting room beyond", "focus": "45% 50%" },
+    { "n": 64, "id": "office-render-cabin-02", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a cabin with a dark timber desk, wood-panelled column and roller blinds", "focus": "55% 50%" },
+    { "n": 65, "id": "office-render-cabin-03", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a cabin with a sculpted grey desk, sofa seating and a marble-effect wall", "focus": "50% 50%" },
+    { "n": 93, "id": "office-render-cabin-04", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of an executive cabin with a slatted ceiling, open shelving and an oval desk", "focus": "50% 50%" },
+    { "n": 95, "id": "office-render-cabin-05", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a cabin with a two-tone desk, timber feature wall and lounge seating", "focus": "50% 50%" },
+    { "n": 20, "id": "office-render-lounge-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of a waiting lounge with grey sofas and a vertical timber-slat wall", "focus": "50% 50%" },
+    { "n": 21, "id": "office-render-corridor-01", "group": "office-visualisation", "kind": "render", "category": "commercial", "alt": "Design visualisation of an office corridor with slatted wall cladding and a green planted band", "focus": "50% 50%" },
+
+    { "n": 36, "id": "bedroom-mustard-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with a stepped mustard and navy false ceiling, upholstered headboard and cove lighting under the bed", "focus": "50% 45%" },
+    { "n": 37, "id": "bedroom-floating-bed-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with a floating bed on a lit plinth, full-height wardrobes and a panelled headboard wall", "focus": "50% 55%" },
+    { "n": 42, "id": "bedroom-teal-headboard-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bed with a channel-tufted teal headboard set into a walnut-finish wall with slatted side panels", "focus": "50% 45%" },
+    { "n": 126, "id": "bedroom-oak-wall-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Spacious bedroom with an oak-panelled headboard wall, cove-lit ceiling and floor-to-ceiling curtains", "focus": "55% 50%" },
+    { "n": 127, "id": "bedroom-mint-panels-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with mint and white panelled wardrobes, a pendant light and a timber-framed window", "focus": "50% 50%" },
+    { "n": 124, "id": "bedroom-wallpaper-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with a patterned wallpaper headboard wall and a wood-grain sliding wardrobe", "focus": "50% 50%" },
+    { "n": 103, "id": "bedroom-wallpaper-02", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with a floral wallpaper panel, built-in side tables and a mirror wardrobe", "focus": "50% 50%" },
+    { "n": 41, "id": "bedroom-walnut-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with walnut overhead storage around an upholstered headboard and matching bedside table", "focus": "50% 50%" },
+    { "n": 129, "id": "bedroom-teal-01", "group": null, "kind": "site-photo", "category": "residential", "alt": "Bedroom with a quilted teal headboard, glass display shelving and a cove-lit ceiling", "focus": "50% 55%" },
+    { "n": 10, "id": "bedroom-mono-wardrobe-01", "group": "residence-monochrome", "kind": "site-photo", "category": "residential", "alt": "Sliding wardrobe with angled black and light-grey laminate panels beside a dressing mirror", "focus": "50% 45%", "watermark": "camera-stamp" },
+    { "n": 16, "id": "bedroom-mono-wardrobe-02", "group": "residence-monochrome", "kind": "site-photo", "category": "residential", "alt": "Wardrobe with diagonal black marble-effect and white panels next to a bedroom door", "focus": "50% 45%", "watermark": "camera-stamp" },
+    { "n": 11, "id": "bedroom-mono-bed-01", "group": "residence-monochrome", "kind": "site-photo", "category": "residential", "alt": "Platform bed with a black marble-effect base and white upholstered headboard, still in protective wrap", "focus": "50% 50%", "watermark": "camera-stamp" },
+
+    { "n": 30, "id": "kitchen-yellow-01", "group": null, "kind": "site-photo", "category": "kitchen", "alt": "Galley kitchen with yellow and white glass-fronted cabinets and a black granite counter", "focus": "50% 50%" },
+    { "n": 6, "id": "kitchen-marble-01", "group": null, "kind": "site-photo", "category": "kitchen", "alt": "Modular kitchen with white handleless drawers, wood-tone trim and a marble-effect backsplash", "focus": "50% 50%" },
+    { "n": 100, "id": "kitchen-dark-wood-01", "group": null, "kind": "site-photo", "category": "kitchen", "alt": "Kitchen with dark wood-grain overhead cabinets, frosted glass shutters and white marble-effect walls", "focus": "50% 40%" },
+    { "n": 24, "id": "kitchen-teal-01", "group": "residence-teal-kitchen", "kind": "site-photo", "category": "kitchen", "alt": "Kitchen with teal high-gloss cabinets, white wall units and a wooden worktop", "focus": "50% 50%" },
+    { "n": 25, "id": "kitchen-teal-02", "group": "residence-teal-kitchen", "kind": "site-photo", "category": "kitchen", "alt": "Teal kitchen counter with a wooden top beneath glass-fronted white wall cabinets", "focus": "50% 50%" },
+
+    { "n": 98, "id": "living-tv-wall-01", "group": null, "kind": "site-photo", "category": "living", "alt": "Living room with a backlit timber TV wall, blue sectional sofa and sheer curtains", "focus": "50% 50%" },
+    { "n": 39, "id": "living-tv-unit-01", "group": null, "kind": "site-photo", "category": "living", "alt": "Grey TV wall with a floating oak console and a lit glass display cabinet", "focus": "50% 50%" },
+    { "n": 117, "id": "living-tv-wall-02", "group": null, "kind": "site-photo", "category": "living", "alt": "TV feature wall with geometric grey and timber panels outlined in warm LED strips", "focus": "50% 50%" },
+    { "n": 2, "id": "foyer-console-01", "group": null, "kind": "site-photo", "category": "living", "alt": "Foyer with a timber-slat ceiling, fluted console and floor lamp against a pale feature wall", "focus": "50% 50%" },
+
+    { "n": 110, "id": "entrance-door-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Full-height walnut veneer entrance door with a vertical slotted inlay", "focus": "50% 50%" },
+    { "n": 105, "id": "entrance-foyer-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Entrance foyer with a carved timber ceiling panel, wooden door and a lit niche", "focus": "50% 50%" },
+    { "n": 5, "id": "mandir-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Backlit mandir partition with a laser-cut pattern framed in timber", "focus": "50% 45%" },
+    { "n": 102, "id": "foyer-mirror-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Foyer with a round mirror, timber slats and a floating bench over an oak floor", "focus": "50% 50%" },
+
+    { "n": 50, "id": "wardrobe-teal-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Sliding wardrobe in teal and white high-gloss panels with overhead storage", "focus": "50% 50%" },
+    { "n": 40, "id": "wardrobe-arched-01", "group": null, "kind": "site-photo", "category": "joinery", "alt": "Wardrobe with blue arched panels set into a fluted oak frame", "focus": "50% 50%" },
+
+    { "n": 68, "id": "cafe-slatted-01", "group": null, "kind": "site-photo", "category": "commercial", "alt": "Cafe interior with a timber-slat ceiling, black vertical battens and planters", "focus": "50% 50%" },
+    { "n": 18, "id": "cafe-green-wall-01", "group": "cafe-green-wall", "kind": "site-photo", "category": "commercial", "alt": "Cafe counter with yellow bar stools, a green wall with framed prints and a pendant-lit ceiling", "focus": "40% 50%", "watermark": "camera-stamp" }
+  ]
+}
