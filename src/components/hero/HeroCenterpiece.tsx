@@ -67,7 +67,7 @@ export function HeroCenterpiece({ className }: { className?: string }) {
                     onPointerEnter={() => setPaused(true)}
                     onPointerLeave={() => setPaused(false)}
                     aria-pressed={active}
-                    aria-label={`Zone ${s.index}: ${s.title}`}
+                    aria-label={`${s.index} ${s.title} — zone`}
                     className="group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 p-2"
                     style={{ left: `${s.pin.x}%`, top: `${s.pin.y}%` }}
                   >
@@ -89,7 +89,7 @@ export function HeroCenterpiece({ className }: { className?: string }) {
                           active ? "translate-x-0 opacity-100" : cn("opacity-0", flip ? "translate-x-2" : "-translate-x-2"),
                         )}
                       >
-                        <span className="font-mono text-[0.625rem] font-semibold text-ink-2">{s.index}</span>
+                        <span className="font-mono text-[0.625rem] font-semibold text-ink-2">{s.index}</span>{" "}
                         <span className="font-serif text-[0.9375rem] leading-none italic">{s.title}</span>
                       </span>
                     </span>

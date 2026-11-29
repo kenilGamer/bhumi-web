@@ -1,13 +1,17 @@
 import Image from "next/image";
-import { getMedia } from "@/content/media";
+import { getMediaByKey } from "@/lib/data/content";
+import type { MediaAsset } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 
 /**
- * Image resolved from the media registry by id. Fills its frame (object-cover
- * with the asset's focus point). `reveal` opts into the GSAP masked reveal.
+ * Image from the media library, by key (`id`) or as a resolved asset
+ * (`media`). Fills its frame with object-cover at the asset's focus point.
+ * `reveal` opts into the GSAP masked reveal. Renders nothing if the key no
+ * longer exists, so deleting media never breaks a page.
  */
-export function MediaFrame({
+export async function MediaFrame({
   id,
+  media,
   sizes,
   className,
   imgClassName,
@@ -16,7 +20,8 @@ export function MediaFrame({
   caption,
   hover,
 }: {
-  id: string;
+  id?: string;
+  media?: MediaAsset | null;
   sizes: string;
   className?: string;
   imgClassName?: string;
@@ -26,7 +31,8 @@ export function MediaFrame({
   /** Slow zoom on hover of the closest `.group`. */
   hover?: boolean;
 }) {
-  const m = getMedia(id);
+  const m = media ?? (id ? await getMediaByKey(id) : null);
+  if (!m) return <div aria-hidden="true" className={cn("bg-secondary", className)} />;
   return (
     <figure className={cn("relative overflow-hidden bg-secondary", className)} data-reveal={reveal ? "image" : undefined}>
       <Image
@@ -35,6 +41,7 @@ export function MediaFrame({
         fill
         sizes={sizes}
         preload={preload}
+        fetchPriority={preload ? "high" : undefined}
         quality={80}
         className={cn(
           "object-cover",

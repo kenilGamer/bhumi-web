@@ -29,9 +29,22 @@ export function Heading({
 }
 
 /** Small tracked section label with leading rule: "—— 03 · SERVICES". */
-export function Eyebrow({ index, children, className, tone = "dark" }: { index?: string; children: ReactNode; className?: string; tone?: "dark" | "light" }) {
+export function Eyebrow({
+  index,
+  children,
+  className,
+  tone = "dark",
+  as: Tag = "p",
+}: {
+  index?: string;
+  children: ReactNode;
+  className?: string;
+  tone?: "dark" | "light";
+  /** Use "h2" when the label is the section's title. */
+  as?: "p" | "h2";
+}) {
   return (
-    <p
+    <Tag
       data-reveal
       className={cn(
         "flex items-center gap-4 text-[0.75rem] font-medium tracking-[0.3em] uppercase",
@@ -40,9 +53,9 @@ export function Eyebrow({ index, children, className, tone = "dark" }: { index?:
       )}
     >
       <span aria-hidden="true" className="h-px w-10 bg-current" />
-      {index && <span className="font-mono tracking-normal opacity-60">{index}</span>}
+      {index && <span className={cn("font-mono tracking-normal", tone === "dark" ? "text-ink-2" : "text-on-dark-2")}>{index}</span>}
       <span>{children}</span>
-    </p>
+    </Tag>
   );
 }
 

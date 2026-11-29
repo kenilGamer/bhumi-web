@@ -50,7 +50,7 @@ for (const vp of [
   await page.goto(base + "/", { waitUntil: "networkidle" });
   const navErrors = [];
   page.on("console", (m) => m.type() === "error" && navErrors.push(m.text().slice(0, 300)));
-  for (const href of ["/services", "/projects", "/about", "/"]) {
+  for (const href of ["/services", "/services/modular-kitchen", "/projects", "/projects/nexus-villa", "/insights", "/insights/layering-light-at-home", "/about", "/"]) {
     await page.evaluate((h) => document.querySelector(`a[href="${h}"]`)?.click(), href);
     await page.waitForTimeout(1500);
   }

@@ -41,7 +41,7 @@ export function Hero() {
             className="block h-px w-12 bg-ink [@media(min-width:64rem)_and_(max-height:56rem)]:hidden"
           />
           <p className="mt-7 flex items-center gap-5 text-[0.75rem] font-medium tracking-[0.35em] text-ink uppercase lg:mt-[3.5vh] lg:text-[0.8125rem] [@media(min-width:64rem)_and_(max-height:56rem)]:mt-0">
-            <span data-hero-fade>{heroCopy.label}</span>
+            <span data-hero-rise>{heroCopy.label}</span>
             <span data-hero-rule aria-hidden="true" className="h-px w-12 bg-ink" />
           </p>
 
@@ -64,13 +64,13 @@ export function Hero() {
           </h1>
 
           <p
-            data-hero-fade
+            data-hero-rise
             className="mt-6 max-w-[30ch] text-[1.0625rem] leading-relaxed text-ink-2 lg:mt-[3vh] lg:text-[clamp(1rem,1.05vw,1.25rem)]"
           >
             {heroCopy.body}
           </p>
 
-          <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-[4vh]">
+          <div data-hero-rise className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-[4vh]">
             <ButtonLink href={heroCopy.primaryCta.href} arrow="up-right" className="min-h-13 rounded-card px-7">
               {heroCopy.primaryCta.label}
             </ButtonLink>

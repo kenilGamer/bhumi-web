@@ -45,7 +45,7 @@ function LightingOptions({ labelledBy }: { labelledBy: string }) {
               checked ? "text-ink" : "text-ink-2 hover:text-ink",
             )}
           >
-            <span className="text-micro w-12 shrink-0 tabular-nums opacity-70">{l.kelvin.toLocaleString("en-IN")}K</span>
+            <span className="text-micro w-12 shrink-0 text-ink-2 tabular-nums">{l.kelvin.toLocaleString("en-IN")}K</span>
             <span className="flex flex-col">
               <span className={cn(checked ? "font-serif text-[1.125rem] italic" : "text-[0.9375rem] font-medium")}>
                 {l.name}

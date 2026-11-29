@@ -1,19 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { projectCategories, type Project, type ProjectCategory } from "@/content/projects";
+import type { ProjectSummary } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 import { ProjectCard } from "./ProjectCard";
 
-type Filter = "All" | ProjectCategory;
+type Filter = string;
 
 /**
  * Filterable asymmetric project grid. First item is the large feature; the
  * rest alternate wide/narrow with a vertical offset for an editorial rhythm.
  */
-export function ProjectGrid({ projects, limit }: { projects: Project[]; limit?: number }) {
+export function ProjectGrid({
+  projects,
+  categories,
+  limit,
+  headingAs = "h3",
+  priorityLead = false,
+}: {
+  projects: ProjectSummary[];
+  categories: string[];
+  limit?: number;
+  headingAs?: "h2" | "h3";
+  /** Preload the lead image when the grid is the page's LCP (e.g. /projects). */
+  priorityLead?: boolean;
+}) {
   const [filter, setFilter] = useState<Filter>("All");
-  const filters: Filter[] = ["All", ...projectCategories];
+  const filters: Filter[] = ["All", ...categories.filter((c) => projects.some((p) => p.category === c))];
   const list = projects.filter((p) => filter === "All" || p.category === filter).slice(0, limit);
   const [lead, ...rest] = list;
 
@@ -48,7 +61,7 @@ export function ProjectGrid({ projects, limit }: { projects: Project[]; limit?: 
       {lead && (
         <div key={filter} className="mt-12 grid gap-x-8 gap-y-16 lg:mt-16 lg:grid-cols-12 lg:gap-y-24">
           <div className="lg:col-span-12">
-            <ProjectCard project={lead} size="lg" />
+            <ProjectCard project={lead} size="lg" headingAs={headingAs} priority={priorityLead && filter === "All"} />
           </div>
           {rest.map((p, i) => {
             const pattern = i % 4;
@@ -62,7 +75,7 @@ export function ProjectGrid({ projects, limit }: { projects: Project[]; limit?: 
                   pattern === 3 && "lg:col-span-7 lg:mt-32",
                 )}
               >
-                <ProjectCard project={p} size={pattern === 1 || pattern === 2 ? "sm" : "md"} />
+                <ProjectCard project={p} size={pattern === 1 || pattern === 2 ? "sm" : "md"} headingAs={headingAs} />
               </div>
             );
           })}

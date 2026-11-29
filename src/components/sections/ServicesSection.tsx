@@ -1,9 +1,11 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, Heading, Section } from "@/components/ui/Section";
+import { getServices } from "@/lib/data/content";
 import { ServicesList } from "./ServicesList";
 
 /** 03 — Services: indexed editorial list with a hover-driven image panel. */
-export function ServicesSection() {
+export async function ServicesSection() {
+  const services = await getServices();
   return (
     <Section id="services" label="Services" tone="dark">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -12,7 +14,7 @@ export function ServicesSection() {
             Services
           </Eyebrow>
           <Heading
-            value={{ before: "Six ways we", italic: "shape", after: "a space" }}
+            value={{ before: "How we", italic: "shape", after: "a space" }}
             className="mt-8 text-[clamp(2.5rem,1.4rem+4vw,6rem)] leading-[1] font-normal tracking-[-0.04em] text-white"
           />
         </div>
@@ -26,7 +28,7 @@ export function ServicesSection() {
           </ButtonLink>
         </div>
       </div>
-      <ServicesList />
+      <ServicesList services={services} />
     </Section>
   );
 }

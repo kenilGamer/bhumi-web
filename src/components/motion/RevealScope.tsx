@@ -32,12 +32,15 @@ export function RevealScope() {
     }
 
     const ctx = gsap.context(() => {
-      const all = gsap.utils.toArray<HTMLElement>("[data-reveal]", scope).filter((el) => !el.closest("#hero"));
+      const all = gsap.utils.toArray<HTMLElement>("[data-reveal]", scope).filter(
+        // the hero and priority (LCP) images are never hidden or animated in
+        (el) => !el.closest("#hero") && !el.querySelector('img[fetchpriority="high"]'),
+      );
       const fades = all.filter((el) => el.dataset.reveal !== "image");
       const images = all.filter((el) => el.dataset.reveal === "image");
 
-      gsap.set(fades, { autoAlpha: 0, y: 32 });
-      gsap.set(images, { clipPath: "inset(14% 6% 14% 6%)", autoAlpha: 0 });
+      if (fades.length) gsap.set(fades, { opacity: 0, y: 32 });
+      if (images.length) gsap.set(images, { clipPath: "inset(14% 6% 14% 6%)", opacity: 0 });
       html.classList.remove("reveal");
 
       if (fades.length) {
@@ -45,7 +48,7 @@ export function RevealScope() {
           start: "top 90%",
           once: true,
           onEnter: (batch) =>
-            gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+            gsap.to(batch, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
         });
       }
       if (images.length) {
@@ -55,14 +58,14 @@ export function RevealScope() {
           onEnter: (batch) => {
             gsap.to(batch, {
               clipPath: "inset(0% 0% 0% 0%)",
-              autoAlpha: 1,
+              opacity: 1,
               duration: 1.5,
               ease: "expo.out",
               stagger: 0.1,
               overwrite: true,
             });
             const imgs = batch.map((b) => (b as HTMLElement).querySelector("img")).filter(Boolean);
-            gsap.fromTo(imgs, { scale: 1.14 }, { scale: 1, duration: 2, ease: "expo.out", stagger: 0.1, clearProps: "transform" });
+            if (imgs.length) gsap.fromTo(imgs, { scale: 1.14 }, { scale: 1, duration: 2, ease: "expo.out", stagger: 0.1, clearProps: "transform" });
           },
         });
       }

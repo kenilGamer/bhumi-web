@@ -47,10 +47,15 @@ export function HeroMotion() {
 
         if (!introPlayed) {
         introPlayed = true;
-        // Take over the CSS-hidden states as inline styles, then drop the class.
+        // Take over the CSS pre-paint states as inline styles, then drop the class.
+        // LCP-sized text is never hidden: on mobile the headline and copy only
+        // rise (transform), so they paint on the first frame. The masked line
+        // reveal runs on desktop, where the pavilion render is the LCP element.
         gsap.set(q("[data-hero-model]"), { y: 90, scale: 0.94 });
-        gsap.set(q("[data-hero-line] > span, [data-hero-letter]"), { yPercent: 110 });
-        gsap.set(q("[data-hero-fade]"), { autoAlpha: 0, y: 18 });
+        if (desktop) gsap.set(q("[data-hero-line] > span"), { yPercent: 110 });
+        gsap.set(q("[data-hero-letter]"), { yPercent: 110 });
+        gsap.set(q("[data-hero-rise]"), { y: 22 });
+        gsap.set(q("[data-hero-fade]"), { opacity: 0, y: 18 });
         gsap.set(q("[data-hero-rule]"), { scaleX: 0, transformOrigin: "0% 50%" });
         gsap.set(q("[data-hero-pin]"), { scale: 0 });
         gsap.set(q("[data-hero-plane]"), { clipPath: plane.from });
@@ -59,15 +64,16 @@ export function HeroMotion() {
         const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.3 } });
         tl.to(q("[data-hero-plane]"), { clipPath: plane.to, duration: 1.5, ease: "expo.inOut" }, 0)
           .to(q("[data-hero-rule]"), { scaleX: 1, duration: 1, stagger: 0.1 }, 0.35)
-          .to(q("[data-hero-line] > span"), { yPercent: 0, stagger: 0.09 }, 0.45)
+          .to(q("[data-hero-rise]"), { y: 0, stagger: 0.06, duration: 1.2 }, 0.1)
           .to(q("[data-hero-letter]"), { yPercent: 0, stagger: 0.05, duration: 1.4 }, 0.7)
           .to(q("[data-hero-model]"), { y: 0, scale: 1, duration: 1.8 }, 0.55)
-          .to(q("[data-hero-fade]"), { autoAlpha: 1, y: 0, stagger: 0.05, duration: 1 }, 0.9)
-          .to(q("[data-hero-pin]"), { scale: 1, stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, 1.6)
-          .add(() => {
+          .to(q("[data-hero-fade]"), { opacity: 1, y: 0, stagger: 0.05, duration: 1 }, 0.9)
+          .to(q("[data-hero-pin]"), { scale: 1, stagger: 0.08, duration: 0.8, ease: "back.out(2)" }, 1.6);
+        if (desktop) tl.to(q("[data-hero-line] > span"), { yPercent: 0, stagger: 0.09 }, 0.45);
+        tl          .add(() => {
             gsap.set(q("[data-hero-plane]"), { clearProps: "clipPath" });
-            gsap.set(q("[data-hero-line] > span, [data-hero-letter], [data-hero-fade], [data-hero-rule], [data-hero-pin], [data-hero-model]"), {
-              clearProps: "transform,opacity,visibility",
+            gsap.set(q("[data-hero-line] > span, [data-hero-letter], [data-hero-rise], [data-hero-fade], [data-hero-rule], [data-hero-pin], [data-hero-model]"), {
+              clearProps: "transform,opacity",
             });
           });
         }

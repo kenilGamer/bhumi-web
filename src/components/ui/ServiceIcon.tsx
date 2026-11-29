@@ -1,4 +1,4 @@
-import type { ServiceIcon as Kind } from "@/content/services";
+import type { ServiceIcon as Kind } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 
 /** Architectural line symbols — plan/section drawings rather than pictograms. */

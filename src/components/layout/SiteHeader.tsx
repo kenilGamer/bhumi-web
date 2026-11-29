@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ArrowUpRightIcon } from "@/components/ui/Button";
 import { isActive, primaryNav, quoteHref } from "@/content/navigation";
-import { site } from "@/content/site";
+import { useSite } from "@/components/site/SiteContext";
 import { cn } from "@/lib/cn";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { MobileMenu } from "./MobileMenu";
@@ -23,6 +23,7 @@ import { MobileMenu } from "./MobileMenu";
  *  - < 1440px: Insights/Contact move into the full-screen menu
  */
 export function SiteHeader() {
+  const site = useSite();
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [atTop, setAtTop] = useState(true);
@@ -87,10 +88,40 @@ export function SiteHeader() {
   }, [open, lenis]);
 
   const mode = open ? "menu" : isHome && atTop ? "blend" : "solid";
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Over the hero, give every header item a real colour for the background
+  // it sits on (ivory or charcoal, split by the hero's diagonal), instead of
+  // relying on mix-blend-mode — readable to contrast checkers and assistive
+  // tech. The blend remains only as the pre-hydration fallback.
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (mode !== "blend" || !header) return;
+    const measure = () => {
+      const hero = document.getElementById("hero");
+      const w = window.innerWidth;
+      const h = hero?.offsetHeight || window.innerHeight;
+      header.querySelectorAll<HTMLElement>("[data-tone-item]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const split = w * (0.53 - 0.21 * (cy / h));
+        el.dataset.tone = w >= 1024 && cx > split ? "dark" : "light";
+      });
+      header.dataset.measured = "1";
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      delete header.dataset.measured;
+    };
+  }, [mode]);
 
   return (
     <>
       <header
+        ref={headerRef}
         data-mode={mode}
         onFocusCapture={() => setHidden(false)}
         className={cn(
@@ -102,8 +133,9 @@ export function SiteHeader() {
         )}
       >
         <div className={cn("flex h-16 items-center justify-between gap-6 px-gutter transition-[height] duration-500 ease-arch 2xl:px-16", atTop || open ? "lg:h-24" : "lg:h-20")}>
-          <Link href="/" aria-label={`${site.name} — home`} className="rounded-card">
+          <Link href="/" className="rounded-card" data-tone-item>
             <Logo />
+            <span className="sr-only"> — home</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -115,6 +147,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
+                      data-tone-item
                       className="group relative block py-2 text-[0.8125rem] font-medium tracking-[0.08em] uppercase"
                     >
                       {item.label}
@@ -135,6 +168,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/contact#studio"
+              data-tone-item
               className="hidden min-h-12 items-center gap-2 rounded-card border border-current px-5 text-[0.9375rem] font-medium xl:inline-flex"
             >
               <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -145,6 +179,8 @@ export function SiteHeader() {
             </Link>
             <Link
               href={quoteHref}
+              data-tone-item
+              data-quote
               className={cn(
                 "group/btn hidden min-h-10 items-center gap-2.5 rounded-card px-4 text-sm font-medium transition-colors sm:inline-flex lg:min-h-12 lg:px-6 lg:text-[0.9375rem]",
                 mode === "blend" && "bg-white text-black",
@@ -161,6 +197,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
+              data-tone-item
               className="text-label flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-control px-2 min-[1440px]:hidden"
             >
               <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>

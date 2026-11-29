@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowIcon } from "@/components/ui/Button";
 import { isActive, primaryNav, quoteHref } from "@/content/navigation";
-import { site } from "@/content/site";
+import { useSite } from "@/components/site/SiteContext";
 import { cn } from "@/lib/cn";
 import { LocalTime } from "./LocalTime";
 
@@ -22,6 +22,7 @@ export function MobileMenu({
   onClose: () => void;
   pathname: string;
 }) {
+  const site = useSite();
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -106,19 +107,19 @@ export function MobileMenu({
         <div className="mt-auto grid gap-8 pt-10 sm:grid-cols-2">
           <dl className="text-micro grid grid-cols-2 gap-4 uppercase text-on-dark-2">
             <div>
-              <dt className="opacity-60">Studio</dt>
+              <dt>Studio</dt>
               <dd className="mt-1 text-on-dark">
                 {site.location.city}, {site.location.region}
               </dd>
             </div>
             <div>
-              <dt className="opacity-60">Local</dt>
+              <dt>Local</dt>
               <dd className="mt-1 text-on-dark">
                 <LocalTime />
               </dd>
             </div>
             <div>
-              <dt className="opacity-60">Call</dt>
+              <dt>Call</dt>
               <dd className="mt-1">
                 <a className="text-on-dark underline-offset-4 hover:underline" href={site.contact.phonePrimary.href}>
                   {site.contact.phonePrimary.display}
@@ -126,7 +127,7 @@ export function MobileMenu({
               </dd>
             </div>
             <div>
-              <dt className="opacity-60">WhatsApp</dt>
+              <dt>WhatsApp</dt>
               <dd className="mt-1">
                 <a
                   className="text-on-dark underline-offset-4 hover:underline"

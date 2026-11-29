@@ -3,11 +3,11 @@ import { Logo } from "@/components/brand/Logo";
 import { RevealScope } from "@/components/motion/RevealScope";
 import { ArrowUpRightIcon } from "@/components/ui/Button";
 import { primaryNav, quoteHref } from "@/content/navigation";
-import { services } from "@/content/services";
-import { site } from "@/content/site";
+import { getServices, getSettings } from "@/lib/data/content";
 import { Year } from "./Year";
 
-export function Footer() {
+export async function Footer() {
+  const [site, services] = await Promise.all([getSettings(), getServices()]);
   const { contact, location } = site;
   return (
     <footer id="site-footer" className="relative overflow-hidden bg-deep text-on-dark">
@@ -15,8 +15,9 @@ export function Footer() {
         {/* top: brand + CTA */}
         <div className="grid gap-12 border-b border-line-dark pb-16 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-5">
-            <Link href="/" aria-label={`${site.name} — home`} className="inline-block rounded-card text-white">
+            <Link href="/" className="inline-block rounded-card text-white">
               <Logo />
+              <span className="sr-only"> — home</span>
             </Link>
             <p className="mt-6 max-w-[38ch] text-on-dark-2">{site.description}</p>
           </div>
@@ -69,11 +70,13 @@ export function Footer() {
                   {contact.phonePrimary.display}
                 </a>
               </li>
-              <li>
-                <a href={contact.phoneSecondary.href} className="hover:text-white">
-                  {contact.phoneSecondary.display}
-                </a>
-              </li>
+              {contact.phoneSecondary && (
+                <li>
+                  <a href={contact.phoneSecondary.href} className="hover:text-white">
+                    {contact.phoneSecondary.display}
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                   WhatsApp
@@ -121,13 +124,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* oversized wordmark */}
-      <p
+      {/* oversized wordmark — CSS generated content, purely decorative */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none -mb-[0.2em] px-gutter text-[24vw] leading-[0.8] font-medium tracking-[-0.05em] text-white/[0.04] select-none 2xl:px-16"
-      >
-        BHUMI
-      </p>
+        className="pointer-events-none -mb-[0.2em] px-gutter text-[24vw] leading-[0.8] font-medium tracking-[-0.05em] text-white/[0.04] select-none before:content-['BHUMI'] 2xl:px-16"
+      />
       <RevealScope />
     </footer>
   );

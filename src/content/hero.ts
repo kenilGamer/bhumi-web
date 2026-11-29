@@ -127,3 +127,14 @@ export const heroVisual = {
   height: 810,
   alt: "Concept visualisation: a curved white pavilion with fluted oak edges and full-height glazing, containing a lounge, an oak dining table and a lit library wall",
 };
+
+/** "Watch Studio Film" — temporary site walkthrough from the legacy library. */
+export const film = {
+  title: "Site walkthrough — completed apartment",
+  note: "Temporary film from the studio's existing library. Audio removed. To be replaced by a studio film.",
+  src: "/media/legacy/film/site-walkthrough-01.mp4",
+  poster: "/media/legacy/film/site-walkthrough-01-poster.jpg",
+  width: 720,
+  height: 1280,
+  durationLabel: "01:00 · Site walkthrough",
+};

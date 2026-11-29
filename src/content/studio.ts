@@ -1,5 +1,6 @@
 /**
- * Studio content: introduction, philosophy, process, testimonials.
+ * Studio content: introduction, philosophy and process. (Testimonials and
+ * team live in the database — Admin → Testimonials / Team.)
  * No invented statistics, awards, team members or reviews.
  */
 
@@ -83,18 +84,3 @@ export const processSteps: ProcessStep[] = [
     outcome: "A finished space, ready to live or work in.",
   },
 ];
-
-export type Testimonial = {
-  id: string;
-  quote: string;
-  name: string;
-  project: string;
-  photo?: string;
-  /** Only verified testimonials are ever rendered. */
-  verified: boolean;
-};
-
-/** Empty until the studio supplies verified client feedback. */
-export const testimonials: Testimonial[] = [];
-
-export const verifiedTestimonials = () => testimonials.filter((t) => t.verified);

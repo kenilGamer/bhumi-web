@@ -1,0 +1,365 @@
+// Bhumi Interior Design — database schema (PostgreSQL, Prisma 7).
+// Connection URL comes from the environment via prisma.config.ts.
+//
+// Enquiries (Lead + LeadActivity), admin auth (User + Session + AuthEvent),
+// and CMS content (Media, Service, Project, Testimonial, TeamMember,
+// SiteSettings). Public pages read content through cached functions in
+// src/lib/data; the admin invalidates cache tags on every change.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  STAFF
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  SITE_VISIT
+  QUOTATION
+  WON
+  LOST
+}
+
+enum ProjectType {
+  RESIDENTIAL
+  COMMERCIAL
+  RENOVATION
+  MODULAR_KITCHEN
+  OTHER
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MediaKind {
+  PHOTO
+  RENDER
+  PLACEHOLDER
+}
+
+enum LeadActivityType {
+  CREATED
+  STATUS_CHANGED
+  NOTE
+  ASSIGNED
+  EMAIL_SENT
+  EMAIL_FAILED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique @db.VarChar(254)
+  name         String   @db.VarChar(120)
+  role         Role     @default(STAFF)
+  passwordHash String?  @db.VarChar(200)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  lastLoginAt  DateTime?
+  /// Forces a password change on next login (set for newly created users)
+  mustChangePassword Boolean @default(false)
+
+  assignedLeads Lead[]         @relation("LeadAssignee")
+  activities    LeadActivity[]
+  sessions      Session[]
+  uploads       Media[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  /// SHA-256 of the session token; the token itself only lives in the cookie
+  tokenHash  String   @unique @db.VarChar(64)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  lastSeenAt DateTime @default(now())
+  ipHash     String?  @db.VarChar(64)
+  userAgent  String?  @db.VarChar(300)
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Login attempts, for brute-force protection and an audit trail.
+model AuthEvent {
+  id        String   @id @default(cuid())
+  email     String   @db.VarChar(254)
+  ipHash    String?  @db.VarChar(64)
+  success   Boolean
+  reason    String?  @db.VarChar(60)
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+model Lead {
+  id        String     @id @default(cuid())
+  /// Human-friendly unique reference shown to the customer, e.g. BHM-261129-7K2Q
+  reference String     @unique @db.VarChar(20)
+  status    LeadStatus @default(NEW)
+
+  // Contact
+  fullName String  @db.VarChar(120)
+  /// E.164 format, e.g. +919624538770
+  phone    String  @db.VarChar(20)
+  email    String? @db.VarChar(254)
+
+  // Project
+  projectType  ProjectType
+  propertyType String      @db.VarChar(40)
+  location     String      @db.VarChar(120)
+  areaSqft     Int?
+  budgetRange  String      @db.VarChar(40)
+  startWindow  String      @db.VarChar(40)
+  description  String      @db.Text
+
+  // Consent (what the person agreed to, and when)
+  consentGiven   Boolean
+  consentText    String   @db.Text
+  consentVersion String   @db.VarChar(20)
+  consentAt      DateTime
+
+  // Attribution (first touch in the session)
+  source      String? @db.VarChar(120)
+  medium      String? @db.VarChar(120)
+  campaign    String? @db.VarChar(160)
+  term        String? @db.VarChar(160)
+  content     String? @db.VarChar(160)
+  referrer    String? @db.VarChar(500)
+  landingPage String? @db.VarChar(500)
+
+  // Audit / abuse prevention (IP is stored only as a salted hash)
+  ipHash    String? @db.VarChar(64)
+  userAgent String? @db.VarChar(300)
+
+  assignedToId String?
+  assignedTo   User?          @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  activities   LeadActivity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([createdAt])
+}
+
+model LeadActivity {
+  id         String           @id @default(cuid())
+  leadId     String
+  lead       Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type       LeadActivityType
+  message    String?          @db.Text
+  fromStatus LeadStatus?
+  toStatus   LeadStatus?
+  authorId   String?
+  author     User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt  DateTime         @default(now())
+
+  @@index([leadId, createdAt])
+}
+
+// ─── Content ────────────────────────────────────────────────────────────────
+
+model Media {
+  id         String    @id @default(cuid())
+  /// Stable key used by templates and the seed (e.g. "bedroom-oak-wall-01")
+  key        String    @unique @db.VarChar(120)
+  url        String    @db.VarChar(500)
+  storageKey String?   @db.VarChar(300)
+  width      Int
+  height     Int
+  bytes      Int?
+  mimeType   String?   @db.VarChar(60)
+  alt        String    @db.VarChar(300)
+  caption    String?   @db.VarChar(300)
+  category   String?   @db.VarChar(40)
+  kind       MediaKind @default(PHOTO)
+  /// CSS object-position used when a layout crops the image
+  focus      String    @default("50% 50%") @db.VarChar(20)
+  watermark  Boolean   @default(false)
+  /// "unverified" until the studio confirms the image is their own work
+  provenance String    @default("unverified") @db.VarChar(20)
+  origin     String?   @db.VarChar(300)
+
+  uploadedById String?
+  uploadedBy   User?   @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  serviceCovers  Service[]      @relation("ServiceImage")
+  serviceGallery ServiceImage[]
+  projectCovers  Project[]      @relation("ProjectCover")
+  projectGallery ProjectImage[]
+  testimonials   Testimonial[]
+  team           TeamMember[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([createdAt])
+}
+
+model Service {
+  id                String        @id @default(cuid())
+  slug              String        @unique @db.VarChar(80)
+  title             String        @db.VarChar(120)
+  icon              String        @db.VarChar(30)
+  short             String        @db.VarChar(300)
+  intro             String        @db.Text
+  status            PublishStatus @default(PUBLISHED)
+  sortOrder         Int           @default(0)
+  imageId           String?
+  image             Media?        @relation("ServiceImage", fields: [imageId], references: [id], onDelete: SetNull)
+  gallery           ServiceImage[]
+  /// [{ title, text }]
+  includes          Json          @default("[]")
+  idealFor          String[]
+  deliverables      String[]
+  relatedCategories String[]
+  seoTitle          String?       @db.VarChar(120)
+  seoDescription    String?       @db.VarChar(300)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model ServiceImage {
+  id        String  @id @default(cuid())
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  sortOrder Int     @default(0)
+
+  @@index([serviceId, sortOrder])
+}
+
+model ProjectCategory {
+  id        String    @id @default(cuid())
+  slug      String    @unique @db.VarChar(60)
+  name      String    @unique @db.VarChar(60)
+  sortOrder Int       @default(0)
+  projects  Project[]
+}
+
+model Project {
+  id             String          @id @default(cuid())
+  slug           String          @unique @db.VarChar(100)
+  title          String          @db.VarChar(140)
+  /// Placeholder entry — shown with a "Sample" badge and kept out of search
+  isSample       Boolean         @default(false)
+  featured       Boolean         @default(false)
+  status         PublishStatus   @default(DRAFT)
+  sortOrder      Int             @default(0)
+  categoryId     String
+  category       ProjectCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  location       String          @db.VarChar(120)
+  propertyType   String          @db.VarChar(80)
+  area           String          @db.VarChar(60)
+  style          String          @db.VarChar(80)
+  year           String          @db.VarChar(20)
+  summary        String          @db.Text
+  coverId        String?
+  cover          Media?          @relation("ProjectCover", fields: [coverId], references: [id], onDelete: SetNull)
+  requirements   String[]
+  concept        String          @db.Text
+  /// [{ name, use }]
+  materials      Json            @default("[]")
+  execution      String          @db.Text
+  result         String          @db.Text
+  /// Service slugs
+  services       String[]
+  images         ProjectImage[]
+  seoTitle       String?         @db.VarChar(120)
+  seoDescription String?         @db.VarChar(300)
+  publishedAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([status, featured, sortOrder])
+  @@index([categoryId])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaId   String
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  space     String  @db.VarChar(80)
+  caption   String? @db.VarChar(200)
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+model Testimonial {
+  id        String        @id @default(cuid())
+  quote     String        @db.Text
+  name      String        @db.VarChar(120)
+  project   String?       @db.VarChar(140)
+  photoId   String?
+  photo     Media?        @relation(fields: [photoId], references: [id], onDelete: SetNull)
+  /// Only verified + published testimonials appear on the site
+  verified  Boolean       @default(false)
+  status    PublishStatus @default(DRAFT)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+model TeamMember {
+  id        String        @id @default(cuid())
+  name      String        @db.VarChar(120)
+  role      String        @db.VarChar(120)
+  bio       String?       @db.Text
+  photoId   String?
+  photo     Media?        @relation(fields: [photoId], references: [id], onDelete: SetNull)
+  status    PublishStatus @default(DRAFT)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+}
+
+/// Single-row business + SEO settings (id is always 1).
+model SiteSettings {
+  id             Int      @id @default(1)
+  businessName   String   @db.VarChar(120)
+  tagline        String   @db.VarChar(120)
+  description    String   @db.VarChar(300)
+  phonePrimary   String   @db.VarChar(20)
+  phoneSecondary String?  @db.VarChar(20)
+  whatsapp       String   @db.VarChar(20)
+  email          String   @db.VarChar(254)
+  hours          String   @db.VarChar(120)
+  addressLine    String?  @db.VarChar(200)
+  city           String   @db.VarChar(80)
+  region         String   @db.VarChar(80)
+  country        String   @db.VarChar(80)
+  /// [{ label, href }]
+  socials        Json     @default("[]")
+  seoTitle       String?  @db.VarChar(120)
+  seoDescription String?  @db.VarChar(300)
+  updatedAt      DateTime @updatedAt
+}

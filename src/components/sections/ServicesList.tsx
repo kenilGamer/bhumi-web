@@ -5,15 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRightIcon } from "@/components/ui/Button";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
-import { getMedia } from "@/content/media";
-import { services } from "@/content/services";
+import type { ServiceSummary } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 
 /**
  * Indexed service rows. On desktop a sticky image panel crossfades to the
  * hovered/focused service; on mobile each row carries its own image.
  */
-export function ServicesList() {
+export function ServicesList({ services }: { services: ServiceSummary[] }) {
   const [active, setActive] = useState(0);
 
   return (
@@ -21,7 +20,7 @@ export function ServicesList() {
       <ul className="border-t border-line-dark lg:col-span-7">
         {services.map((s, i) => {
           const on = i === active;
-          const m = getMedia(s.image);
+          const m = s.image;
           return (
             <li key={s.slug} data-reveal className="border-b border-line-dark">
               <Link
@@ -56,9 +55,11 @@ export function ServicesList() {
                     </span>
                   </span>
                   {/* mobile image */}
-                  <span className="relative mt-5 block aspect-[16/10] overflow-hidden rounded-card lg:hidden">
-                    <Image src={m.src} alt="" fill sizes="90vw" className="object-cover" style={{ objectPosition: m.focus }} />
-                  </span>
+                  {m && (
+                    <span className="relative mt-5 block aspect-[16/10] overflow-hidden rounded-card lg:hidden">
+                      <Image src={m.src} alt="" fill sizes="90vw" className="object-cover" style={{ objectPosition: m.focus }} />
+                    </span>
+                  )}
                 </span>
                 <span
                   className={cn(
@@ -79,7 +80,8 @@ export function ServicesList() {
         <div className="sticky top-28">
           <div data-reveal="image" className="relative aspect-[4/5] overflow-hidden rounded-card">
             {services.map((s, i) => {
-              const m = getMedia(s.image);
+              const m = s.image;
+              if (!m) return null;
               return (
                 <Image
                   key={s.slug}
@@ -98,9 +100,9 @@ export function ServicesList() {
               );
             })}
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/60 to-transparent p-6 pt-20">
-              <p className="font-serif text-2xl text-white italic">{services[active].title}</p>
+              <p className="font-serif text-2xl text-white italic">{services[active]?.title}</p>
               <p className="font-mono text-xs text-white/70">
-                {services[active].index} / {String(services.length).padStart(2, "0")}
+                {services[active]?.index} / {String(services.length).padStart(2, "0")}
               </p>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { Eyebrow, Heading, type RichHeading } from "@/components/ui/Section";
+import type { MediaAsset } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 
@@ -21,7 +22,8 @@ export function PageHero({
   eyebrow: string;
   title: RichHeading | string;
   intro?: string;
-  image?: string;
+  /** Media key or resolved asset */
+  image?: string | MediaAsset | null;
   crumbs: Crumb[];
   aside?: ReactNode;
 }) {
@@ -50,7 +52,7 @@ export function PageHero({
         <div className="relative px-gutter 2xl:px-16">
           <div aria-hidden="true" className="absolute inset-x-0 top-1/2 bottom-0 bg-deep" />
           <MediaFrame
-            id={image}
+            {...(typeof image === "string" ? { id: image } : { media: image })}
             preload
             sizes="(min-width: 1536px) 92vw, 96vw"
             className={cn("relative aspect-[16/9] rounded-card lg:aspect-[21/9]")}

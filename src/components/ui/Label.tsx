@@ -38,7 +38,7 @@ export function MetaItem({
 }) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <dt className="text-micro uppercase opacity-60">{label}</dt>
+      <dt className="text-micro uppercase">{label}</dt>
       <dd className="font-mono text-sm font-medium">{value}</dd>
     </div>
   );

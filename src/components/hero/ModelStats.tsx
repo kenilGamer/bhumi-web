@@ -49,25 +49,26 @@ export function ModelStats({ className }: { className?: string }) {
 
   return (
     <div className={cn("text-on-dark", className)}>
-      <dl className="grid grid-cols-3">
+      <ul className="grid grid-cols-3">
         {stats.map((s, i) => (
-          <div
+          <li
             key={i}
             data-hero-fade
             className={cn("flex flex-col gap-2 lg:gap-3", i > 0 && "border-l border-white/25 pl-4 lg:pl-6 2xl:pl-10")}
           >
             {s.icon}
             <div className="flex flex-col-reverse">
-              <dt className="mt-1 text-xs text-on-dark-2 lg:text-[0.9375rem]">{s.label}</dt>
-              <dd className="text-xl font-semibold tracking-[-0.01em] text-white tabular-nums lg:text-[1.75rem] lg:leading-none">
+              <span className="mt-1 text-xs text-on-dark-2 lg:text-[0.9375rem]">{s.label}</span>
+              <span className="text-xl font-semibold tracking-[-0.01em] text-white tabular-nums lg:text-[1.75rem] lg:leading-none">
                 {s.value}
                 {s.unit && <span className="ml-1.5 text-xs font-normal text-on-dark lg:text-base">{s.unit}</span>}
-              </dd>
+                <span className="sr-only"> — </span>
+              </span>
             </div>
-          </div>
+          </li>
         ))}
-      </dl>
-      <p data-hero-fade className="text-micro mt-4 text-on-dark-2/80 lg:mt-5">
+      </ul>
+      <p data-hero-fade className="text-micro mt-4 text-on-dark-2 lg:mt-5">
         {heroCopy.modelLabel}
       </p>
     </div>

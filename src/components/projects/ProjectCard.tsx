@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@/components/ui/Button";
-import { getMedia } from "@/content/media";
-import type { Project } from "@/content/projects";
+import type { ProjectSummary } from "@/lib/data/types";
 import { cn } from "@/lib/cn";
 
 export function SampleBadge({ className }: { className?: string }) {
@@ -27,14 +26,16 @@ export function ProjectCard({
   project,
   size = "md",
   priority,
+  headingAs: Heading = "h3",
 }: {
-  project: Project;
+  project: ProjectSummary;
   size?: "lg" | "md" | "sm";
   priority?: boolean;
+  /** Heading level for the title — h2 where no section heading precedes the grid. */
+  headingAs?: "h2" | "h3";
 }) {
-  const cover = getMedia(project.cover);
-  const alt = project.gallery.find((g) => g.media !== project.cover);
-  const second = alt ? getMedia(alt.media) : null;
+  const cover = project.cover;
+  const second = project.alternate;
   const aspect = size === "lg" ? "aspect-[4/3] lg:aspect-[16/11]" : size === "sm" ? "aspect-[4/5]" : "aspect-[5/4]";
   const sizes = size === "lg" ? "(min-width: 1024px) 66vw, 92vw" : "(min-width: 1024px) 40vw, 92vw";
 
@@ -42,16 +43,19 @@ export function ProjectCard({
     <article className="group">
       <Link href={`/projects/${project.slug}`} className="block">
         <div data-reveal="image" className={cn("relative overflow-hidden rounded-card bg-secondary", aspect)}>
+          {cover && (
           <Image
             src={cover.src}
             alt={cover.alt}
             fill
             sizes={sizes}
             preload={priority}
+            fetchPriority={priority ? "high" : undefined}
             quality={80}
             className="object-cover transition-transform duration-[1.4s] ease-arch group-hover:scale-[1.04]"
             style={{ objectPosition: cover.focus }}
           />
+          )}
           {second && (
             <Image
               src={second.src}
@@ -77,14 +81,14 @@ export function ProjectCard({
 
         <div data-reveal className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
           <div>
-            <h3
+            <Heading
               className={cn(
                 "leading-tight tracking-[-0.02em] text-ink",
                 size === "lg" ? "text-[clamp(1.75rem,1.3rem+1.4vw,2.75rem)]" : "text-[clamp(1.375rem,1.15rem+0.7vw,1.875rem)]",
               )}
             >
               {project.title}
-            </h3>
+            </Heading>
             <p className="mt-1.5 text-sm text-ink-2">{project.location}</p>
           </div>
           <dl className="text-micro grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 uppercase sm:shrink-0 sm:grid-cols-2 sm:text-right">

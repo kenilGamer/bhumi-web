@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { film } from "@/content/media";
+import { film } from "@/content/hero";
 
 /**
  * "Watch Studio Film" — opens a native <dialog> with the configured film.

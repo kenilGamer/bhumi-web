@@ -8,8 +8,12 @@ Design source of truth: [`DESIGN.md`](DESIGN.md) (AURA Architecture | Vision 01 
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev            # http://localhost:3000
+cp .env.example .env.local   # fill DATABASE_URL + IP_HASH_SALT at minimum
+docker start bhumi-postgres  # local PostgreSQL (see docs/enquiries.md)
+npm run db:migrate
+npm run db:seed              # initial content (safe to re-run)
+npm run admin:create -- --email you@example.com --name "Your Name"
+npm run dev                  # http://localhost:3000  ·  admin: /admin
 npm run build && npm start
 ```
 
@@ -23,9 +27,9 @@ Internal design-system reference (not indexed): `/system`.
 | 2 | Three.js centrepiece, GSAP, Lenis | GSAP + Lenis **done**; hero uses the supplied pavilion render; opt-in Three.js "Explore in 3D" pending |
 | 3 | Complete homepage + responsive layouts | **Done** |
 | 4 | Projects, project detail, services, about (+ process, insights) | **Done** (sample project data) |
-| 5 | Enquiry backend — PostgreSQL + Prisma | |
-| 6 | Admin dashboard + lead management | |
-| 7 | SEO, performance, accessibility, production testing | |
+| 5 | Enquiry backend — PostgreSQL + Prisma | **Done** — see `docs/enquiries.md` |
+| 6 | Admin dashboard + lead management | **Done** — see `docs/admin.md` |
+| 7 | SEO, performance, accessibility, production testing | **Done** — see `docs/deployment.md` |
 
 ## Content & media
 
@@ -35,7 +39,7 @@ Internal design-system reference (not indexed): `/system`.
   Legacy photos: edit `legacy-selection.json`, then `npm run media:import`.
 - Services `src/content/services.ts`, projects `src/content/projects.ts` (**sample data**, flagged `sample: true`),
   studio/process/testimonials `src/content/studio.ts` (testimonials empty until verified), insights `src/content/insights.ts` (drafts).
-- See `docs/asset-inventory.md` and `docs/security-notes.md`.
+- See `docs/asset-inventory.md`, `docs/security-notes.md`, `docs/enquiries.md`, `docs/admin.md` and `docs/deployment.md`.
 
 ## Scripts
 

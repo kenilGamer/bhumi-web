@@ -46,30 +46,47 @@ components:
     radius: "Use the control or pill radius based on the source HTML"
 ---
 # AURA Architecture | Vision 01
+
 Source: Neuform staff featured templates. Author: Vanh DesignCode (@vanh). Views: 398; favorites: 28; remixes: 4.
 Tags: sidebar, animated, webgl, threejs, dither, navigation, links, support.
+
 ## Overview
+
 Aura Architecture Sidebar Component is designed for building reusable UI components in modern web projects. Key features include reusable structure, responsive behavior, and production-ready presentation. It is suitable for component libraries and responsive product interfaces.
 
 Project 01 AURA Studios Overview Process Locate Portal Concept Structure Environment NEXUS VILLA Design Brief Material Library Sustainability 01 /05 3,850 SQ M Footprint 2.5 YRS Timeline ZERO EMIS Rating
+
 ## Composition
+
 Use the attached HTML reference as the source of truth. Preserve the visible hierarchy, first-screen composition, section rhythm, density, and interaction tone before adapting copy or content.
 Key visible headings include: NEXUS VILLA.
+
 ## Colors
+
 Anchor the palette in primary #2C2E33, secondary #E2E4E6, accent #2C2E33, background #E2E4E6, surface #2C2E33, text-primary #111827. Keep background, surface, text, and border roles distinct so generated layouts retain the same contrast pattern as the source.
+
 ## Typography
+
 Use Inter for display moments and Inter for body copy unless the HTML clearly demands a compatible fallback. Labels and technical metadata should use JetBrains Mono or an equivalent mono face.
+
 ## Layout
+
 Keep spacing deliberate and stable. Favor the same grid direction, max-width behavior, card density, and responsive stacking seen in the HTML. Do not replace distinctive source structures with generic SaaS sections.
+
 ## Components
+
 Cards, buttons, badges, navigation, and repeated blocks should preserve the source geometry, border treatment, and hover feel.
+
 ## Motion
+
 Preserve existing motion cues such as masked reveals, staggered entrance, hover lift, scroll-triggered transitions, and ambient movement. Keep easing smooth and restrained.
+
 ## WebGL & Effects
 
 If the source includes canvas, WebGL, Three.js, gradients, particles, or atmospheric effects, rebuild them as supporting layers behind the content. Keep effects performant, responsive, and secondary to the interface.
 
 ## Guardrails
+
 - Do not flatten the source into a generic card grid.
 - Do not swap the color mode unless the source clearly supports it.
 - Preserve the first viewport signal, focal object, and visual density.

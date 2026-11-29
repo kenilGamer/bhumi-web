@@ -18,8 +18,8 @@ const legacyDir = path.resolve(
   process.argv[2] ?? path.join(root, "..", "Bhumi-old", "frontend", "public", "web"),
 );
 const outDir = path.join(root, "public", "media", "legacy");
-const manifestIn = path.join(root, "src", "content", "media", "legacy-selection.json");
-const manifestOut = path.join(root, "src", "content", "media", "legacy-media.generated.json");
+const manifestIn = path.join(root, "prisma", "seed-data", "legacy-selection.json");
+const manifestOut = path.join(root, "prisma", "seed-data", "legacy-media.json");
 
 const { items } = JSON.parse(await fs.readFile(manifestIn, "utf8"));
 await fs.mkdir(outDir, { recursive: true });

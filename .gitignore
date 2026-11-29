@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# prisma generated client
+/src/generated/
+
+# local media uploads (dev only — production uses R2)
+/storage/

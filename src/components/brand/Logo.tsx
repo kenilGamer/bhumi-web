@@ -17,6 +17,7 @@ export function Logo({
   return (
     <span className={cn("inline-flex flex-col leading-none", className)}>
       <span className="text-[1.75rem] font-semibold tracking-[-0.035em] lg:text-[2rem]">Bhumi</span>
+      {showDescriptor && " "}
       {showDescriptor && (
         <span className="mt-1 text-[0.625rem] font-medium tracking-[0.3em] uppercase lg:text-[0.6875rem]">
           Interior Design
