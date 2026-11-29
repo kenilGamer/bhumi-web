@@ -30,6 +30,15 @@ for (const [name, width, height] of viewports) {
   if (menu) await page.click('button[aria-controls="mobile-menu"]').catch(() => {});
   if (click) await page.click(click).catch((e) => errors.push(`${name}: click failed ${e.message}`));
   await page.waitForTimeout(wait);
+  if (full) {
+    // walk the page so scroll-triggered reveals fire before the capture
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < h; y += Math.round(height * 0.6)) {
+      await page.mouse.wheel(0, Math.round(height * 0.6));
+      await page.waitForTimeout(120);
+    }
+    await page.waitForTimeout(1600);
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (overflow > 0) errors.push(`${name}: horizontal overflow ${overflow}px`);
   const tag = path.replace(/\W+/g, "_") || "home";

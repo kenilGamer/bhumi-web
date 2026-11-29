@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/content/site";
 import "lenis/dist/lenis.css";
@@ -39,8 +40,12 @@ export const viewport: Viewport = {
   themeColor: "#f5f3ef",
 };
 
-/** Adds `motion` before first paint (only on the homepage, only if motion is allowed). */
-const motionBootstrap = `(function(){try{var d=document.documentElement;if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion");setTimeout(function(){d.classList.remove("motion")},4000)}}catch(e){}})();`;
+/**
+ * Before first paint (only if motion is allowed): `reveal` pre-hides scroll
+ * reveal targets, `motion` pre-hides the homepage hero intro. Both are removed
+ * by GSAP on takeover, or after 4s as a safety net if scripts fail.
+ */
+const motionBootstrap = `(function(){try{var d=document.documentElement;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("reveal");if(location.pathname==="/")d.classList.add("motion");setTimeout(function(){d.classList.remove("motion","reveal")},4000)}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -64,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main id="main" tabIndex={-1} className="focus:outline-none">
             {children}
           </main>
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

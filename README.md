@@ -20,9 +20,9 @@ Internal design-system reference (not indexed): `/system`.
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 | Design system, navigation, homepage hero | **Done** |
-| 2 | Three.js centrepiece, GSAP, Lenis | Next |
-| 3 | Complete homepage + responsive layouts | |
-| 4 | Projects, project detail, services, about (+ process, insights) | |
+| 2 | Three.js centrepiece, GSAP, Lenis | GSAP + Lenis **done**; hero uses the supplied pavilion render; opt-in Three.js "Explore in 3D" pending |
+| 3 | Complete homepage + responsive layouts | **Done** |
+| 4 | Projects, project detail, services, about (+ process, insights) | **Done** (sample project data) |
 | 5 | Enquiry backend — PostgreSQL + Prisma | |
 | 6 | Admin dashboard + lead management | |
 | 7 | SEO, performance, accessibility, production testing | |
@@ -33,6 +33,8 @@ Internal design-system reference (not indexed): `/system`.
 - Navigation: `src/content/navigation.ts`. Hero copy, concepts, scenes: `src/content/hero.ts`.
 - Images are resolved by id through `src/content/media` — never by path in components.
   Legacy photos: edit `legacy-selection.json`, then `npm run media:import`.
+- Services `src/content/services.ts`, projects `src/content/projects.ts` (**sample data**, flagged `sample: true`),
+  studio/process/testimonials `src/content/studio.ts` (testimonials empty until verified), insights `src/content/insights.ts` (drafts).
 - See `docs/asset-inventory.md` and `docs/security-notes.md`.
 
 ## Scripts

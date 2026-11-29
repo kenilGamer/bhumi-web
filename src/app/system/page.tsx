@@ -4,6 +4,7 @@ import { Monogram, Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { MetaItem, TechLabel } from "@/components/ui/Label";
 import { listMedia } from "@/content/media";
+import { RevealScope } from "@/components/motion/RevealScope";
 
 export const metadata: Metadata = {
   title: "Design System",
@@ -154,6 +155,7 @@ export default function SystemPage() {
           ))}
         </ul>
       </Section>
+      <RevealScope />
     </div>
   );
 }

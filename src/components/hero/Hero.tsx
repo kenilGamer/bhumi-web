@@ -91,8 +91,8 @@ export function Hero() {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_62%_48%,#34302d_0%,transparent_70%)]" />
             <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/0.4))]" />
             {/* architectural hairlines */}
-            <div className="absolute inset-y-0 right-[9%] w-px bg-white/[0.06]" />
-            <div className="absolute inset-x-0 bottom-[24%] h-px bg-white/[0.05]" />
+            <div className="absolute inset-y-0 right-[9%] w-px bg-white/6" />
+            <div className="absolute inset-x-0 bottom-[24%] h-px bg-white/5" />
           </div>
 
           {/* massive BHUMI typography, behind the model */}
@@ -113,7 +113,7 @@ export function Hero() {
             </p>
           </div>
 
-          <HeroCenterpiece className="relative -mx-[3%] lg:absolute lg:top-[19%] lg:left-[25%] lg:mx-0 lg:w-[min(62%,122vh)]" />
+          <HeroCenterpiece className="relative mx-[-3%] lg:absolute lg:top-[19%] lg:left-[25%] lg:mx-0 lg:w-[min(62%,122vh)]" />
 
           <SceneControls
             indexClassName="relative mt-10 sm:mt-12 lg:absolute lg:top-[25%] lg:right-[3.2%] lg:mt-0"

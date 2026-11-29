@@ -25,7 +25,8 @@ import { MobileMenu } from "./MobileMenu";
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [overHero, setOverHero] = useState(isHome);
+  const [atTop, setAtTop] = useState(true);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
@@ -34,32 +35,34 @@ export function SiteHeader() {
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
-    setOverHero(isHome);
+    setHidden(false);
     if (open) setOpen(false);
   }
 
+  // Transparent only at the very top; solid once scrolled. Hides while
+  // scrolling down, returns on any upward scroll.
   useEffect(() => {
-    if (!isHome) return;
-    const hero = document.getElementById("hero");
-    if (!hero) return;
     let raf = 0;
+    let lastY = window.scrollY;
     const update = () => {
       raf = 0;
-      const headerH = window.innerWidth >= 1024 ? 96 : 64;
-      setOverHero(hero.getBoundingClientRect().bottom > headerH);
+      const y = window.scrollY;
+      setAtTop(y < 16);
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 240);
+        lastY = y;
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [isHome]);
+  }, []);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -70,30 +73,35 @@ export function SiteHeader() {
     if (!open) return;
     const main = document.getElementById("main");
     main?.setAttribute("inert", "");
+    const footer = document.getElementById("site-footer");
+    footer?.setAttribute("inert", "");
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     lenis?.stop();
     return () => {
       main?.removeAttribute("inert");
+      footer?.removeAttribute("inert");
       document.documentElement.style.overflow = prev;
       lenis?.start();
     };
   }, [open, lenis]);
 
-  const mode = open ? "menu" : overHero && isHome ? "blend" : "solid";
+  const mode = open ? "menu" : isHome && atTop ? "blend" : "solid";
 
   return (
     <>
       <header
         data-mode={mode}
+        onFocusCapture={() => setHidden(false)}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,transform] duration-500 ease-arch",
+          hidden && !open && "-translate-y-full",
           mode === "blend" && "border-b border-transparent text-white mix-blend-difference",
           mode === "solid" && "border-b border-line bg-ivory/95 text-ink backdrop-blur-md",
           mode === "menu" && "border-b border-line-dark bg-deep text-on-dark",
         )}
       >
-        <div className="flex h-16 items-center justify-between gap-6 px-gutter lg:h-24 2xl:px-16">
+        <div className={cn("flex h-16 items-center justify-between gap-6 px-gutter transition-[height] duration-500 ease-arch 2xl:px-16", atTop || open ? "lg:h-24" : "lg:h-20")}>
           <Link href="/" aria-label={`${site.name} — home`} className="rounded-card">
             <Logo />
           </Link>

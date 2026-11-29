@@ -122,7 +122,7 @@ export const lightings: Lighting[] = [
 ];
 
 export const heroVisual = {
-  src: "/media/hero/pavilion-concept.webp",
+  src: "/media/hero/Modern-Curved-Glass-Pavilion-Interior.png",
   width: 1524,
   height: 810,
   alt: "Concept visualisation: a curved white pavilion with fluted oak edges and full-height glazing, containing a lounge, an oak dining table and a lit library wall",
