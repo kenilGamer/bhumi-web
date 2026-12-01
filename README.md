@@ -41,8 +41,21 @@ Internal design-system reference (not indexed): `/system`.
   studio/process/testimonials `src/content/studio.ts` (testimonials empty until verified), insights `src/content/insights.ts` (drafts).
 - See `docs/asset-inventory.md`, `docs/security-notes.md`, `docs/enquiries.md`, `docs/admin.md` and `docs/deployment.md`.
 
+## Explore in 3D
+
+An opt-in, full-screen real-time model of the hero's concept pavilion ("Explore in 3D" button on the hero, or `/#explore`).
+Three.js loads only when it opens; zone and lighting choices are shared with the hero.
+
+- `src/components/explore/presets.ts` — all tuning: pavilion dimensions, camera view per zone, light rig per mood, orbit limits (unit tested).
+- `PavilionModel.tsx` — procedural geometry (L plan, mitred shell wings, fluted oak ribs, glass, furniture). No external assets.
+- `ExploreScene.tsx` — canvas, camera controls, lights, projected zone markers. `ExploreDialog.tsx` — trigger, dialog, controls, no-WebGL fallback.
+- Always labelled "Concept model, simplified. Not a completed project."
+
 ## Scripts
 
 - `npm run media:import` — import curated legacy photos (light correction, no retouching).
 - `npm run shots -- http://localhost:3100 <outDir> /` — screenshots at 5 viewports + overflow check.
 - `npm run smoke:hero -- <outDir>` — hero interaction smoke test (server on :3100).
+- `npm run test:unit` — unit tests (`src/**/*.test.ts`).
+- `npm run test:explore -- <outDir> <baseUrl>` — Explore in 3D smoke suite (WebGL via SwiftShader, screenshots to outDir).
+- `npm run test:footer -- <outDir> <baseUrl>` — footer effects (wordmark rise, curtain, spotlight, focus).

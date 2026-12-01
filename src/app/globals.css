@@ -231,3 +231,55 @@ header[data-mode="blend"][data-measured] [data-quote][data-tone="light"] {
   background: var(--color-primary);
   color: var(--color-ivory);
 }
+
+/* ---------- Footer effects (see FooterMotion) ---------- */
+@property --spot {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+#site-footer {
+  --spot: 0;
+  transition: --spot 700ms var(--ease-arch);
+}
+#site-footer[data-spot] {
+  --spot: 1;
+}
+/* curtain: the page lifts off the footer held beneath it */
+#site-footer[data-curtain] {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
+/* the lifting page edge casts a shadow onto the footer beneath it */
+html:has(#site-footer[data-lift]) #main::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 9rem;
+  background: linear-gradient(rgb(0 0 0 / 0.55), transparent);
+  pointer-events: none;
+}
+#site-footer [data-footer-spot] {
+  background: radial-gradient(
+    circle 32rem at var(--fx, -100rem) var(--fy, -100rem),
+    rgb(231 165 92 / calc(var(--spot) * 0.13)),
+    transparent 70%
+  );
+}
+#site-footer [data-wordmark] {
+  --wm-a: 0.07;
+}
+#site-footer [data-wm-letter]::before {
+  content: attr(data-letter);
+  color: transparent;
+  background-image:
+    radial-gradient(
+      circle 18vw at var(--sx, -100vw) var(--sy, -100vw),
+      rgb(244 200 150 / calc(var(--spot) * 0.55)),
+      transparent 75%
+    ),
+    linear-gradient(rgb(255 255 255 / var(--wm-a)), rgb(255 255 255 / var(--wm-a)));
+  -webkit-background-clip: text;
+  background-clip: text;
+}

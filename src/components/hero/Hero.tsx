@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { heroCopy } from "@/content/hero";
+import { ExploreDialog } from "@/components/explore/ExploreDialog";
 import { HeroCenterpiece } from "./HeroCenterpiece";
 import { HeroMotion } from "./HeroMotion";
 import { HeroPanels } from "./HeroPanels";
@@ -114,6 +115,11 @@ export function Hero() {
           </div>
 
           <HeroCenterpiece className="relative mx-[-3%] lg:absolute lg:top-[19%] lg:left-[25%] lg:mx-0 lg:w-[min(62%,122vh)]" />
+
+          {/* opt-in real-time 3D model (loads Three.js only when opened) */}
+          <div data-hero-fade className="relative mt-6 self-start lg:absolute lg:top-[60%] lg:right-[4%] lg:mt-0">
+            <ExploreDialog />
+          </div>
 
           <SceneControls
             indexClassName="relative mt-10 sm:mt-12 lg:absolute lg:top-[25%] lg:right-[3.2%] lg:mt-0"

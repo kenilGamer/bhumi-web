@@ -24,7 +24,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Suspense fallback={<HeaderFallback />}>
           <SiteHeader />
         </Suspense>
-        <main id="main" tabIndex={-1} className="focus:outline-none">
+        {/* above the footer, which can sit beneath it as a curtain (FooterMotion) */}
+        <main id="main" tabIndex={-1} className="relative z-[1] bg-background focus:outline-none">
           {children}
         </main>
         <Footer />

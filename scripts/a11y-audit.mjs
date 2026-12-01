@@ -8,15 +8,22 @@ import { chromium } from "playwright-core";
 const require = createRequire(import.meta.url);
 const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const base = process.argv[2] ?? "http://localhost:3600";
-const paths = ["/", "/projects", "/projects/nexus-villa", "/services", "/services/modular-kitchen", "/about", "/process", "/insights", "/insights/layering-light-at-home", "/contact", "/privacy-policy", "/does-not-exist", "/admin/login"];
+const DIALOG = "/ [Explore in 3D open]";
+const paths = ["/", DIALOG, "/projects", "/projects/nexus-villa", "/services", "/services/modular-kitchen", "/about", "/process", "/insights", "/insights/layering-light-at-home", "/contact", "/privacy-policy", "/does-not-exist", "/admin/login"];
 
-const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
+const browser = await chromium.launch({
+  executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"], // WebGL for the 3D dialog
+});
 let total = 0;
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const page = await browser.newPage({ viewport: vp, reducedMotion: "reduce" });
   for (const p of paths) {
-    await page.goto(base + p, { waitUntil: "networkidle" });
-    await page.evaluate(async () => {
+    await page.goto(base + (p === DIALOG ? "/" : p), { waitUntil: "networkidle" });
+    if (p === DIALOG) {
+      await page.getByRole("button", { name: "Explore in 3D" }).click();
+      await page.locator("dialog[open] [data-explore-ready]").waitFor({ timeout: 20000 });
+    } else await page.evaluate(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
         window.scrollTo(0, y);
         await new Promise((r) => setTimeout(r, 40));

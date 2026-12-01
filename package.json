@@ -18,6 +18,9 @@
     "db:studio": "prisma studio",
     "test:enquiry": "node scripts/test-enquiry-api.mjs",
     "test:form": "node scripts/smoke-enquiry-form.mjs",
+    "test:unit": "tsx --test \"src/**/*.test.ts\"",
+    "test:explore": "node scripts/smoke-explore.mjs",
+    "test:footer": "node scripts/smoke-footer.mjs",
     "check:hydration": "node scripts/check-hydration.mjs",
     "admin:create": "tsx scripts/create-admin.ts",
     "db:seed": "prisma db seed"

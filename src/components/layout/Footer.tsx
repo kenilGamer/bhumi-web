@@ -4,6 +4,7 @@ import { RevealScope } from "@/components/motion/RevealScope";
 import { ArrowUpRightIcon } from "@/components/ui/Button";
 import { primaryNav, quoteHref } from "@/content/navigation";
 import { getServices, getSettings } from "@/lib/data/content";
+import { FooterMotion } from "./FooterMotion";
 import { Year } from "./Year";
 
 export async function Footer() {
@@ -11,7 +12,9 @@ export async function Footer() {
   const { contact, location } = site;
   return (
     <footer id="site-footer" className="relative overflow-hidden bg-deep text-on-dark">
-      <div className="px-gutter pt-[clamp(4rem,3rem+4vw,7rem)] pb-10 2xl:px-16">
+      {/* cursor spotlight (see FooterMotion) */}
+      <div aria-hidden="true" data-footer-spot className="pointer-events-none absolute inset-0" />
+      <div data-footer-layer className="relative px-gutter pt-[clamp(4rem,3rem+4vw,7rem)] pb-10 2xl:px-16">
         {/* top: brand + CTA */}
         <div className="grid gap-12 border-b border-line-dark pb-16 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-5">
@@ -124,12 +127,24 @@ export async function Footer() {
         </div>
       </div>
 
-      {/* oversized wordmark — CSS generated content, purely decorative */}
+      {/*
+        oversized wordmark: letters are CSS generated content (data-letter), so it
+        stays purely decorative; FooterMotion rises and lights them
+      */}
       <div
         aria-hidden="true"
-        className="pointer-events-none -mb-[0.2em] px-gutter text-[24vw] leading-[0.8] font-medium tracking-[-0.05em] text-white/[0.04] select-none before:content-['BHUMI'] 2xl:px-16"
-      />
+        data-wordmark
+        data-footer-layer
+        className="pointer-events-none relative -mb-[0.2em] flex px-gutter text-[24vw] leading-[0.8] font-medium tracking-[-0.05em] select-none 2xl:px-16"
+      >
+        {Array.from("BHUMI").map((ch, i) => (
+          <span key={i} className="mt-[-0.12em] block overflow-hidden pt-[0.12em]">
+            <span data-wm-letter data-letter={ch} className="block" />
+          </span>
+        ))}
+      </div>
       <RevealScope />
+      <FooterMotion />
     </footer>
   );
 }
