@@ -6,6 +6,10 @@
  * Idempotent and non-destructive: every record is created only if it does not
  * exist yet (matched by key/slug), so re-running never overwrites edits made
  * in the admin. Sources live in prisma/seed-data.
+ *
+ * `--if-empty` (used by the Vercel build) seeds only a database that has never
+ * been seeded (no settings row), so content the studio later deletes in the
+ * admin is not brought back by the next deploy.
  */
 import { PrismaPg } from "@prisma/adapter-pg";
 import { config } from "dotenv";
@@ -37,6 +41,11 @@ type LegacyMedia = {
 const KIND: Record<string, MediaKind> = { "site-photo": "PHOTO", render: "RENDER", placeholder: "PLACEHOLDER" };
 
 async function main() {
+  if (process.argv.includes("--if-empty") && (await prisma.siteSettings.findUnique({ where: { id: 1 } }))) {
+    console.log("seed: database already seeded, skipping");
+    return;
+  }
+
   // Settings
   await prisma.siteSettings.upsert({ where: { id: 1 }, update: {}, create: { id: 1, ...siteDefaults } });
 
