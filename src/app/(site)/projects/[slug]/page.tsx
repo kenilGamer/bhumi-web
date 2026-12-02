@@ -16,6 +16,10 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
   const projects = await getProjects();
+  // Cache Components requires at least one param. With an empty database
+  // (fresh deploy, before seeding) build a placeholder that 404s; real
+  // slugs added later render on demand (dynamicParams defaults to true).
+  if (projects.length === 0) return [{ slug: "__none" }];
   return projects.map((p) => ({ slug: p.slug }));
 }
 

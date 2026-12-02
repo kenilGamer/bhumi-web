@@ -57,7 +57,16 @@ export async function getSettings(): Promise<SiteInfo> {
   cacheLife("max");
   cacheTag(TAGS.settings);
   const s = await db().siteSettings.findUnique({ where: { id: 1 } });
-  if (!s) return staticSite as unknown as SiteInfo;
+  // No settings row yet (fresh database, before seeding): fall back to the
+  // static config, filling the fields only the database provides.
+  if (!s) {
+    return {
+      ...staticSite,
+      location: { ...staticSite.location, addressLine: null },
+      social: [...staticSite.social],
+      seo: { title: null, description: null },
+    };
+  }
   const wa = s.whatsapp.replace(/\D/g, "");
   return {
     name: s.businessName,
